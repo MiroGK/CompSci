@@ -1,3 +1,5 @@
+package Dec7;
+
 public class Course {
     private String courseName;
     private StudentRecord[] enrolledStudents;
@@ -62,5 +64,24 @@ public class Course {
     public void addStudent(String name, int[] scores) {
         StudentRecord student = new StudentRecord(name, scores);
         addStudent(student);
+    }
+
+    public int rankOf(StudentRecord student) {
+        int count = 0;
+        for (int i = 0; i < enrolledStudents.length; i++) {
+            if (enrolledStudents[i].compareTo(student) < 0) {
+                count += 1;
+            }
+        }
+        return count + 1;
+    }
+
+    public boolean isRanked() {
+        for (int i = 0; i < enrolledStudents.length - 1; i++) {
+            if (enrolledStudents[i].compareTo(enrolledStudents[i + 1]) > 0) {
+                return false; 
+            }
+        }
+        return true; 
     }
 }

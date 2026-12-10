@@ -12,6 +12,10 @@
  *    public int getAverage()?
  *    Answer:
  */
+
+import Dec7.Course;
+import Dec7.StudentRecord;
+
 public class CourseTester {
     public static void main(String[] args) {
         StudentRecord dana = new StudentRecord("Dana Lee");
